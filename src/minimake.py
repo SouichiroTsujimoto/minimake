@@ -25,7 +25,17 @@ def needs_rebuild(config: dict, target: str) -> bool:
     # - inputs: target_config.get("inputs", [])
     # - deps: target_config.get("deps", [])
     # - ファイルの mtime が target_mtime より大きければ再ビルドが必要
-    pass
+    for input in target_config.get("inputs", []):
+        input_path = Path(input)
+        if input_path.exists() and input_path.stat().st_mtime > target_mtime:
+            return True
+
+    for dep in target_config.get("deps", []):
+        dep_path = Path(dep)
+        if dep_path.exists() and dep_path.stat().st_mtime > target_mtime:
+            return True
+
+    return False
 
 
 def build_target(config: dict, target: str) -> bool:
