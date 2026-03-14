@@ -30,11 +30,6 @@ def needs_rebuild(config: dict, target: str) -> bool:
         if input_path.exists() and input_path.stat().st_mtime > target_mtime:
             return True
 
-    for dep in target_config.get("deps", []):
-        dep_path = Path(dep)
-        if dep_path.exists() and dep_path.stat().st_mtime > target_mtime:
-            return True
-
     return False
 
 
